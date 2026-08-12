@@ -1,78 +1,11 @@
-/* Galaxy Device Issue Triage Console - styles (STARTER)
- *
- * 기본 레이아웃만 제공합니다. 외부 폰트 / CDN / 프레임워크를 쓰지 않습니다.
- * Frontend Agent 가 카드 스타일과 P0 강조용 클래스를 완성해야 합니다.
- * 현재 상태에서는 P0 강조 클래스가 없어 scripts/check_dom.py 가 FAIL 이어야 정상입니다.
- */
-
-:root {
-  --bg: #0f1220;
-  --panel: #191d2e;
-  --line: #2a3048;
-  --text: #e8ebf5;
-  --muted: #9aa3bf;
-  --p0: #ff5a6e;
-  --p1: #ffb020;
-  --p2: #4da3ff;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  line-height: 1.5;
-}
-
-#app { max-width: 1080px; margin: 0 auto; padding: 24px; }
-
-.topbar h1 { margin: 0 0 4px; font-size: 26px; }
-.subtitle { margin: 0 0 20px; color: var(--muted); }
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.summary-tile {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.summary-label { color: var(--muted); font-size: 13px; }
-.summary-value { font-size: 26px; font-weight: 700; }
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.issue-board {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
-}
-
-.placeholder { color: var(--muted); }
-
-.error-panel {
-  margin-top: 16px;
-  color: var(--p0);
-  min-height: 20px;
-}
-
-/* TODO(Frontend Agent):
- *   - 이슈 카드 기본 스타일
- *   - P0 카드 강조용 클래스 (클래스명은 tasks/acceptance.json 의 p0HighlightClass 값 사용)
- *   - 필터 버튼 스타일
- *   check_dom.py 는 위 P0 강조 클래스 선택자가 이 파일에 있는지 확인합니다.
- */
+:root { --bg:#0f1220; --panel:#191d2e; --line:#2a3048; --text:#e8ebf5; --muted:#9aa3bf; --p0:#ff5a6e; --p1:#ffb020; --p2:#4da3ff; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; line-height:1.5; }
+#app { max-width:1080px; margin:0 auto; padding:24px; }
+.eyebrow { color:var(--p1); font-size:11px; font-weight:700; letter-spacing:.16em; margin:0 0 6px; }
+.topbar h1 { margin:0 0 4px; font-size:26px; }.subtitle { margin:0 0 20px; color:var(--muted); }
+.summary { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }.summary-tile { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }.summary-label { color:var(--muted); font-size:13px; }.summary-value { font-size:26px; font-weight:700; }
+.filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }.filter-button { background:transparent; border:1px solid var(--line); border-radius:999px; color:var(--muted); cursor:pointer; padding:7px 13px; }.filter-button:hover,.filter-button.is-active { background:#29304a; border-color:#64709a; color:var(--text); }
+.issue-board { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }.placeholder { color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; box-shadow:0 8px 20px #090b14aa; }.card-p0 { border-color:var(--p0); box-shadow:0 0 0 1px var(--p0),0 10px 24px #ff5a6e22; }.card-heading,.card-footer { align-items:center; display:flex; justify-content:space-between; gap:8px; }.card h2 { font-size:17px; line-height:1.3; margin:14px 0 7px; }.issue-id,.card-meta,.facts,.tests { color:var(--muted); font-size:13px; }.priority { border-radius:5px; font-size:12px; font-weight:800; padding:3px 7px; }.priority-p0 { background:#ff5a6e22; color:var(--p0); }.priority-p1 { background:#ffb02022; color:var(--p1); }.priority-p2 { background:#4da3ff22; color:var(--p2); }.facts { border-bottom:1px solid var(--line); border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); margin:15px 0; padding:10px 0; }.facts div+div { border-left:1px solid var(--line); padding-left:10px; }.facts dt { font-size:11px; }.facts dd { color:var(--text); margin:2px 0 0; }.card-footer { font-size:12px; }.review { color:var(--muted); }.needs-review { color:var(--p1); font-weight:700; }.tests { margin:14px 0 0; }.tests span { color:var(--text); display:block; font-weight:700; margin-bottom:3px; }.error-panel { margin-top:16px; color:var(--p0); min-height:20px; }
+@media (max-width:640px) { .summary { grid-template-columns:repeat(2,1fr); } #app { padding:16px; } }
